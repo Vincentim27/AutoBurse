@@ -193,6 +193,10 @@ GRANT USAGE ON SCHEMA public TO postgres, anon, authenticated, service_role;
 
 -- 12. Grant table permissions on expense_claims
 GRANT ALL PRIVILEGES ON TABLE public.expense_claims TO service_role;
+GRANT ALL PRIVILEGES ON TABLE public.expense_categories TO service_role;
+GRANT ALL PRIVILEGES ON TABLE public.expense_items TO service_role;
+GRANT ALL PRIVILEGES ON TABLE public.audit_logs TO service_role;
+
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.expense_claims TO authenticated;
 
 -- 13. Grant sequence permissions (prevents errors on auto-incrementing IDs)

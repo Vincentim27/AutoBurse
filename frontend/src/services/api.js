@@ -99,15 +99,15 @@ export async function uploadAndAnalyzeReceipt({ file, userId, isDemoMode, previe
     await new Promise((r) => setTimeout(r, 1400));
     const newClaim = {
       id: `clm-${Math.floor(1000 + Math.random() * 9000)}-demo`,
-      merchant_name: "Kopi Kenangan Ruko Sudirman",
-      receipt_number: `KK-${Math.floor(10000 + Math.random() * 90000)}`,
-      transaction_date: new Date().toISOString().split("T")[0],
+      merchant_name: "ODD Coffee & Salt Bread",
+      receipt_number: '210C26112800000087',
+      transaction_date: '2026-11-28',
       currency: "IDR",
       suggested_coa_code: "6101",
-      subtotal_amount: 84000,
-      tax_amount: 8400,
+      subtotal_amount: 30000,
+      tax_amount: 0,
       service_charge_amount: 0,
-      total_amount: 92400,
+      total_amount: 30000,
       confidence_score: 0.97,
       status: "auto_approved",
       validation_flags: {
@@ -118,7 +118,7 @@ export async function uploadAndAnalyzeReceipt({ file, userId, isDemoMode, previe
       },
       receipt_signed_url: previewUrl,
       items: [
-        { item_name: "Kopi Kenangan Mantan Large", quantity: 3, unit_price: 28000, total_price: 84000 },
+        { item_name: "ODD Coffee & Salt Bread", quantity: 1, unit_price: 30000, total_price: 30000 },
       ],
     };
     return { claim: newClaim };
