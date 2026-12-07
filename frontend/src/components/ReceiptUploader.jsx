@@ -91,6 +91,35 @@ export default function ReceiptUploader({ userId, isDemoMode, onClaimCreated }) 
             </span>
           </div>
 
+          {/*
+            FIX: both hidden inputs now live OUTSIDE the clickable dropzone.
+            Before, clicking the camera input bubbled up to the dropzone's
+            onClick, which then opened the normal file picker on top of it.
+          */}
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            className="hidden"
+            onChange={(e) => {
+              handleFileSelect(e.target.files?.[0]);
+              e.target.value = "";
+            }}
+          />
+
+          <input
+            ref={cameraInputRef}
+            type="file"
+            accept="image/*"
+            capture="environment"
+            className="hidden"
+            onChange={(e) => {
+              handleFileSelect(e.target.files?.[0]);
+              e.target.value = "";
+            }}
+          />
+
+          {/* Dropzone (click = file picker, drag & drop supported) */}
           <div
             onDragOver={(e) => {
               e.preventDefault();
@@ -105,31 +134,6 @@ export default function ReceiptUploader({ userId, isDemoMode, onClaimCreated }) 
                 : "border-slate-300 hover:border-indigo-400 bg-slate-50/60"
             }`}
           >
-            {/* Standard File / Gallery Input */}
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/*"
-              className="hidden"
-              onChange={(e) => {
-                handleFileSelect(e.target.files?.[0]);
-                e.target.value = "";
-              }}
-            />
-
-            {/* Direct Rear Camera Input */}
-            <input
-              ref={cameraInputRef}
-              type="file"
-              accept="image/*"
-              capture="environment"
-              className="hidden"
-              onChange={(e) => {
-                handleFileSelect(e.target.files?.[0]);
-                e.target.value = "";
-              }}
-            />
-
             {previewUrl ? (
               <div className="relative w-full h-full flex flex-col items-center p-4">
                 <img
@@ -176,7 +180,6 @@ export default function ReceiptUploader({ userId, isDemoMode, onClaimCreated }) 
               Take Photo
             </button>
           </div>
-
 
           {error && (
             <div className="mt-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 flex items-start gap-2">
