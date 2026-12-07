@@ -1,6 +1,7 @@
 import { useState, useRef } from "react";
 import {
   UploadCloud,
+  Camera,
   Sparkles,
   CheckCircle2,
   AlertTriangle,
@@ -19,6 +20,7 @@ export default function ReceiptUploader({ userId, isDemoMode, onClaimCreated }) 
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
   const fileInputRef = useRef(null);
+  const cameraInputRef = useRef(null);
 
   const handleFileSelect = (file) => {
     if (!file) return;
@@ -97,18 +99,35 @@ export default function ReceiptUploader({ userId, isDemoMode, onClaimCreated }) 
             onDragLeave={() => setIsDragging(false)}
             onDrop={handleDrop}
             onClick={() => fileInputRef.current?.click()}
-            className={`relative border-2 border-dashed rounded-xl transition-all cursor-pointer overflow-hidden flex flex-col items-center justify-center min-h-[290px] ${
+            className={`relative border-2 border-dashed rounded-xl transition-all cursor-pointer overflow-hidden flex flex-col items-center justify-center min-h-[250px] ${
               isDragging
                 ? "border-indigo-500 bg-indigo-50/40"
                 : "border-slate-300 hover:border-indigo-400 bg-slate-50/60"
             }`}
           >
+            {/* Standard File / Gallery Input */}
             <input
               ref={fileInputRef}
               type="file"
               accept="image/*"
               className="hidden"
-              onChange={(e) => handleFileSelect(e.target.files?.[0])}
+              onChange={(e) => {
+                handleFileSelect(e.target.files?.[0]);
+                e.target.value = "";
+              }}
+            />
+
+            {/* Direct Rear Camera Input */}
+            <input
+              ref={cameraInputRef}
+              type="file"
+              accept="image/*"
+              capture="environment"
+              className="hidden"
+              onChange={(e) => {
+                handleFileSelect(e.target.files?.[0]);
+                e.target.value = "";
+              }}
             />
 
             {previewUrl ? (
@@ -116,10 +135,10 @@ export default function ReceiptUploader({ userId, isDemoMode, onClaimCreated }) 
                 <img
                   src={previewUrl}
                   alt="Receipt preview"
-                  className="max-h-64 object-contain rounded-lg shadow-sm border border-slate-200"
+                  className="max-h-56 object-contain rounded-lg shadow-sm border border-slate-200"
                 />
                 <span className="mt-3 text-xs font-medium text-slate-600 bg-white px-3 py-1 rounded-full border border-slate-200 shadow-xs">
-                  {selectedFile?.name} (Click to replace)
+                  {selectedFile?.name} (Tap to replace)
                 </span>
               </div>
             ) : (
@@ -131,11 +150,33 @@ export default function ReceiptUploader({ userId, isDemoMode, onClaimCreated }) 
                   Drag & drop your receipt image here
                 </p>
                 <p className="text-xs text-slate-500 mt-1">
-                  or click to browse files (JPG, PNG, WEBP)
+                  or choose upload / camera below (JPG, PNG, WEBP)
                 </p>
               </div>
             )}
           </div>
+
+          {/* Mobile-Friendly Upload & Camera Action Buttons */}
+          <div className="grid grid-cols-2 gap-2.5 mt-3">
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              className="py-2.5 px-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+            >
+              <UploadCloud className="w-4 h-4 text-slate-500" />
+              Browse File
+            </button>
+
+            <button
+              type="button"
+              onClick={() => cameraInputRef.current?.click()}
+              className="py-2.5 px-3 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+            >
+              <Camera className="w-4 h-4 text-indigo-600" />
+              Take Photo
+            </button>
+          </div>
+
 
           {error && (
             <div className="mt-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 flex items-start gap-2">
