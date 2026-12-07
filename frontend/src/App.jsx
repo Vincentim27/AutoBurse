@@ -182,16 +182,35 @@ export default function App() {
             </div>
           </div>
 
-          {/* Mode Switcher & User ID Input */}
+                    {/* Mode Switcher & User ID Input */}
           <div className="flex items-center gap-3">
             {!isDemoMode && (
-              <input
-                type="text"
-                value={userId}
-                onChange={(e) => setUserId(e.target.value)}
-                placeholder="Paste Supabase User UUID..."
-                className="hidden md:block w-60 text-xs px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              />
+              <div className="relative group hidden md:block">
+                <input
+                  type="text"
+                  value={userId}
+                  onChange={(e) => setUserId(e.target.value)}
+                  placeholder="Paste Supabase User UUID..."
+                  className="w-60 text-xs px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+
+                {/* Hover Tooltip with 1-Click Auto-Fill */}
+                <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-all duration-150 absolute left-0 top-full pt-2 z-50">
+                  <div className="flex items-center gap-2 whitespace-nowrap rounded-lg bg-slate-900 px-3 py-2 text-[11px] text-white shadow-lg border border-slate-700">
+                    <span className="text-slate-400">Test UUID:</span>
+                    <code className="font-mono text-emerald-400 select-all">
+                      11111111-1111-1111-1111-111111111111
+                    </code>
+                    <button
+                      type="button"
+                      onClick={() => setUserId("11111111-1111-1111-1111-111111111111")}
+                      className="ml-1 rounded bg-indigo-600 hover:bg-indigo-500 px-2 py-0.5 text-[10px] font-semibold text-white cursor-pointer"
+                    >
+                      Fill
+                    </button>
+                  </div>
+                </div>
+              </div>
             )}
 
             <button

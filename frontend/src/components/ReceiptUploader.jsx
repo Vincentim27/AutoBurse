@@ -82,7 +82,7 @@ export default function ReceiptUploader({ userId, isDemoMode, onClaimCreated }) 
           <div className="flex items-center justify-between mb-4">
             <div>
               <h2 className="text-base font-semibold text-slate-900">Upload Receipt Image</h2>
-              <p className="text-xs text-slate-500">Gemini 3.5 Flash Lite Vision-LLM Extraction</p>
+              <p className="text-xs text-slate-500">Gemini 3.8 flash Vision-LLM Extraction</p>
             </div>
             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700">
               <Sparkles className="w-3.5 h-3.5" /> AI OCR Ready
